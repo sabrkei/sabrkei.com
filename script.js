@@ -93,6 +93,7 @@ createApp({
     const formData = reactive({ name: '', email: '', message: '' });
     const formLoading = ref(false);
     const formStatus = reactive({ type: '', message: '' });
+    const formErrors = reactive({ name: '', email: '', message: '' });
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgozolk';
     let formStatusTimeout = null;
 
@@ -172,10 +173,27 @@ createApp({
     };
 
     // Form submission
+    const validateForm = () => {
+      formErrors.name = formData.name.trim() ? '' : 'Please enter your name.';
+      formErrors.email = !formData.email.trim()
+        ? 'Please enter your email address.'
+        : (/^[^s@]+@[^s@]+.[^s@]+$/.test(formData.email.trim()) ? '' : 'Please enter a valid email address, for example name@example.com.');
+      formErrors.message = formData.message.trim() ? '' : 'Please enter a message.';
+      const first = ['name', 'email', 'message'].find((k) => formErrors[k]);
+      if (first) {
+        formStatus.type = 'error';
+        formStatus.message = 'Please fix the highlighted fields and try again.';
+        nextTick(() => document.getElementById(first)?.focus());
+        return false;
+      }
+      return true;
+    };
+
     const submitForm = async () => {
       if (formStatusTimeout) clearTimeout(formStatusTimeout);
       formStatus.type = '';
       formStatus.message = '';
+      if (!validateForm()) return;
       formLoading.value = true;
 
       try {
@@ -221,6 +239,7 @@ createApp({
       formData,
       formLoading,
       formStatus,
+      formErrors,
       submitForm,
       copiedCmd,
       copyCommand,

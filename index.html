@@ -13,7 +13,6 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sabrkei.com/">
   <link rel="alternate" hreflang="en" href="https://sabrkei.com/">
-  <link rel="alternate" hreflang="sv" href="https://sabrkei.com/">
   <link rel="alternate" hreflang="x-default" href="https://sabrkei.com/">
   <link rel="icon" type="image/png" href="images/sabrkei-favicon.png">
 
@@ -72,8 +71,7 @@
     "image": "https://sabrkei.com/images/profilephoto.webp",
     "jobTitle": "Fullstack Product Developer",
     "description": "Freelance fullstack product developer based in Gothenburg, Sweden, and app developer. Specialising in Vue.js, React and Node.js. Freelance development services available via gbg-web.com, locally in Gothenburg and remotely across Sweden and internationally.",
-    "sameAs": ["https://www.gbg-web.com/"],
-    "address": {
+        "address": {
       "@type": "PostalAddress",
       "addressLocality": "Gothenburg",
       "addressRegion": "Västra Götaland",
@@ -110,6 +108,7 @@
       ]
     },
     "sameAs": [
+      "https://www.gbg-web.com/",
       "https://www.linkedin.com/in/scottabrahamkeinstrom/",
       "https://github.com/sabrkei",
       "https://codepen.io/sabrkei",
@@ -303,14 +302,28 @@
     <symbol id="icon-layers" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol>
   </svg>
 
+  <noscript>
+    <main style="max-width:640px;margin:0 auto;padding:32px 16px;font-family:Montserrat,Arial,sans-serif;line-height:1.6;color:#3e3e3e;background:#d6ddc2">
+      <h1>Scott Abraham Keinström — Fullstack Product Developer, Gothenburg, Sweden</h1>
+      <p>Freelance fullstack product developer building websites, apps and PWAs with Vue.js, React, Node.js and TypeScript, using test-driven development with Playwright.</p>
+      <ul>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/stackcv/">Stack &amp; CV</a> (<a href="/cv/cv.html">CV</a>)</li>
+        <li><a href="/contact/">Contact</a>: <a href="mailto:contact@gbg-web.com">contact@gbg-web.com</a></li>
+        <li><a href="/portfolio/juice/">Juice for Android</a></li>
+      </ul>
+    </main>
+  </noscript>
+
   <div id="app" v-cloak>
 
     <!-- ── HOME SCREEN ── -->
-    <main class="home-screen" id="main-content" :aria-hidden="activeSection ? 'true' : null">
-      <h1 class="sr-only">Scott Abraham Keinström — Webbutvecklare &amp; Fullstack Product Developer i Göteborg</h1>
-      <img :src="isDark ? 'images/sabrkei-dark.png' : 'images/sabrkei.png'" alt="sabrkei dev portfolio — Scott Abraham Keinström, webbutvecklare i Göteborg" class="home-logo" width="220" height="85" fetchpriority="high">
+    <main class="home-screen" id="main-content" :aria-hidden="activeSection ? 'true' : null" :inert="activeSection ? '' : null">
+      <h1 class="sr-only" lang="sv">Scott Abraham Keinström — Webbutvecklare &amp; Fullstack Product Developer i Göteborg</h1>
+      <img :src="isDark ? 'images/sabrkei-dark.png' : 'images/sabrkei.png'" alt="sabrkei dev portfolio — Scott Abraham Keinström, webbutvecklare i Göteborg" lang="sv" class="home-logo" width="220" height="85" fetchpriority="high">
       <p class="home-tagline">Fullstack Product Developer<br>Gothenburg, Sweden</p>
-      <p class="home-intro sr-only">Webbutvecklare &amp; fullstack product developer i Göteborg, specialiserad på Vue.js, React och Node.js. Söker LIA-plats och uppdrag inom webbutveckling.</p>
+      <p class="home-intro sr-only" lang="sv">Webbutvecklare &amp; fullstack product developer i Göteborg, specialiserad på Vue.js, React och Node.js. Söker LIA-plats och uppdrag inom webbutveckling.</p>
 
       <nav class="app-dock" aria-label="Site sections">
         <a href="/portfolio" class="app-btn" @click.prevent="openSection('portfolio')" :aria-expanded="activeSection === 'portfolio'">
@@ -388,13 +401,13 @@
         </nav>
 
         <!-- ── PORTFOLIO ── -->
-        <div class="section-content" v-if="activeSection === 'portfolio'">
+        <div class="section-content" role="main" v-if="activeSection === 'portfolio'">
           <div class="portfolio-content">
-            <h2 class="sr-only">Portfolio</h2>
+            <h1 class="sr-only">Portfolio</h1>
 
             <section class="portfolio-section" aria-labelledby="heading-apps">
               <div class="portfolio-section-header">
-                <h3 class="section-label" id="heading-apps">Apps</h3>
+                <h2 class="section-label" id="heading-apps">Apps</h2>
               </div>
               <ul class="project-list">
                 <li class="project-row" style="--thumb: url('images/rows/apps.webp'); --thumb-pos: center 45%">
@@ -405,7 +418,7 @@
                   </div>
                   <div class="project-row__stack" aria-hidden="true"></div>
                   <div class="project-row__links">
-                    <a href="portfolio/juice/" class="project-row__link project-row__link--live" aria-label="Juice — Garmin watch setup guide">
+                    <a href="portfolio/juice/" class="project-row__link project-row__link--live" aria-label="Garmin Setup — Juice watch setup guide">
                       <span class="project-row__tag" aria-hidden="true">Garmin Setup</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
@@ -416,7 +429,7 @@
 
             <section class="portfolio-section portfolio-section--builds" aria-labelledby="heading-freelance">
               <div class="portfolio-section-header">
-                <h3 class="section-label" id="heading-freelance">Freelance</h3>
+                <h2 class="section-label" id="heading-freelance">Freelance</h2>
               </div>
               <ul class="project-list">
                 <li class="project-row" style="--thumb: url('images/rows/freelance.webp')">
@@ -427,7 +440,7 @@
                   </div>
                   <div class="project-row__stack" aria-hidden="true"></div>
                   <div class="project-row__links">
-                    <a href="https://www.gbg-web.com/" target="_blank" rel="noopener noreferrer" class="project-row__link project-row__link--live" aria-label="GBG Web — view live site">
+                    <a href="https://www.gbg-web.com/" target="_blank" rel="noopener noreferrer" class="project-row__link project-row__link--live" aria-label="Live Site — GBG Web">
                       <span class="project-row__tag" aria-hidden="true">Live Site</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
@@ -438,22 +451,22 @@
 
             <section class="portfolio-section portfolio-section--builds" aria-labelledby="heading-projects">
               <div class="portfolio-section-header">
-                <h3 class="section-label" id="heading-projects">Projects</h3>
+                <h2 class="section-label" id="heading-projects">Projects</h2>
               </div>
               <ul class="project-list">
                 <li class="project-row" style="--thumb: url('images/rows/projects.webp')">
-                  <a href="https://github.com/sabrkei?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-row__logo-link" aria-label="View all public repositories on GitHub"><svg class="project-row__logo project-row__logo--icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                  <a href="https://github.com/sabrkei?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-row__logo-link" aria-label="Repos — all public repositories on GitHub"><svg class="project-row__logo project-row__logo--icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                   <div class="project-row__info">
                     <h3 class="project-row__title">GitHub Repositories</h3>
                     <p class="project-row__desc">All my public projects — from HTML/CSS layouts to Vue, React and Node.js apps.</p>
                   </div>
                   <div class="project-row__stack" aria-hidden="true"></div>
                   <div class="project-row__links">
-                    <a href="https://github.com/sabrkei?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-row__link" aria-label="View all public repositories on GitHub">
+                    <a href="https://github.com/sabrkei?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-row__link" aria-label="Repos — all public repositories on GitHub">
                       <span class="project-row__tag" aria-hidden="true">Repos</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
-                    <a href="https://github.com/sabrkei" target="_blank" rel="noopener noreferrer" class="project-row__link project-row__link--live" aria-label="View GitHub profile">
+                    <a href="https://github.com/sabrkei" target="_blank" rel="noopener noreferrer" class="project-row__link project-row__link--live" aria-label="GitHub — view profile">
                       <span class="project-row__tag" aria-hidden="true">GitHub</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
@@ -464,7 +477,7 @@
 
             <section class="portfolio-section portfolio-section--builds" aria-labelledby="heading-sitebuilds">
               <div class="portfolio-section-header">
-                <h3 class="section-label" id="heading-sitebuilds">Site Builds</h3>
+                <h2 class="section-label" id="heading-sitebuilds">Site Builds</h2>
               </div>
               <div class="site-builds-grid">
                 <article v-for="project in siteBuilds" :key="project.title" class="site-build-card">
@@ -490,7 +503,7 @@
 
             <section class="portfolio-section portfolio-section--npm" aria-labelledby="heading-npmbuilds">
               <div class="portfolio-section-header">
-                <h3 class="section-label" id="heading-npmbuilds">npm Packages</h3>
+                <h2 class="section-label" id="heading-npmbuilds">npm Packages</h2>
               </div>
               <ul class="project-list">
                 <li
@@ -524,11 +537,11 @@
                     <img v-for="tech in project.stack" :key="tech.name" :src="tech.icon" :alt="tech.name" :title="tech.name" class="stack-icon" width="20" height="20" loading="lazy">
                   </div>
                   <div class="project-row__links">
-                    <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer" class="project-row__link" :aria-label="project.title + ' — view on GitHub'">
+                    <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer" class="project-row__link" :aria-label="'GitHub — ' + project.title + ' repository'">
                       <span class="project-row__tag" aria-hidden="true">GitHub</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
-                    <a :href="project.link" target="_blank" rel="noopener noreferrer" class="project-row__link" :aria-label="project.title + ' — view on npm'">
+                    <a :href="project.link" target="_blank" rel="noopener noreferrer" class="project-row__link" :aria-label="'npm — ' + project.title + ' package'">
                       <span class="project-row__tag" aria-hidden="true">npm</span>
                       <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                     </a>
@@ -541,10 +554,10 @@
         </div>
 
         <!-- ── ABOUT ME ── -->
-        <div class="section-content section-content--split" v-if="activeSection === 'about'">
+        <div class="section-content section-content--split" role="main" v-if="activeSection === 'about'">
 
           <div class="about-text-side">
-            <h2>About Me</h2>
+            <h1>About Me</h1>
 
             <p>Hi! I'm Scott, a Fullstack Product Developer with a background in IT and a lifelong passion for building.</p>
 
@@ -577,65 +590,66 @@
         </div>
 
         <!-- ── STACK & CV ── -->
-        <div class="section-content section-content--split section-content--stackcv" v-if="activeSection === 'stackcv'">
+        <div class="section-content section-content--split section-content--stackcv" role="main" v-if="activeSection === 'stackcv'">
+          <h1 class="sr-only">Stack &amp; CV</h1>
 
           <div class="stackcv-left">
             <h2 class="section-label">Stack</h2>
             <ul class="skills-grid">
               <li class="skill-item">
-                <img src="images/icon-js.webp" alt="JavaScript" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-js.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>JavaScript</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-vuejs.webp" alt="Vue.js" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-vuejs.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Vue.js</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-react.webp" alt="React" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-react.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>React</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-nodejs.webp" alt="Node.js" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-nodejs.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Node.js</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-html5.webp" alt="HTML5" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-html5.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>HTML5</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-css3.webp" alt="CSS3" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-css3.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>CSS3</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-wordpress.webp" alt="WordPress" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-wordpress.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>WordPress</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-sass.webp" alt="Sass" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-sass.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Sass</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-git.webp" alt="Git" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-git.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Git</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-ts.svg" alt="TypeScript" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-ts.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>TypeScript</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-express.svg" alt="Express" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-express.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Express</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-render.svg" alt="Render" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-render.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>Render</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-postgresql.svg" alt="PostgreSQL" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-postgresql.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>PostgreSQL</span>
               </li>
               <li class="skill-item">
-                <img src="images/icon-sqlite.svg" alt="SQLite" width="40" height="40" loading="lazy" decoding="async">
+                <img src="images/icon-sqlite.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
                 <span>SQLite</span>
               </li>
             </ul>
@@ -657,33 +671,36 @@
         </div>
 
         <!-- ── CONTACT ── -->
-        <div class="section-content contact-inline-content" v-if="activeSection === 'contact'">
+        <div class="section-content contact-inline-content" role="main" v-if="activeSection === 'contact'">
           <div class="contact-body">
 
-            <h2 class="contact-heading" id="contact-heading">Let's Connect</h2>
+            <h1 class="contact-heading" id="contact-heading">Let's Connect</h1>
 
-            <form class="contact-form" @submit.prevent="submitForm" aria-labelledby="contact-heading" novalidate role="form">
+            <form class="contact-form" @submit.prevent="submitForm" aria-labelledby="contact-heading" novalidate>
               <div class="form-row">
                 <div class="form-group">
                   <label for="name" class="form-label">Name <span class="sr-only">(required)</span></label>
-                  <input type="text" id="name" name="name" v-model="formData.name" placeholder=" " required autocomplete="name" aria-required="true">
+                  <input type="text" id="name" name="name" v-model="formData.name" placeholder=" " required autocomplete="name" aria-required="true" :aria-invalid="formErrors.name ? 'true' : null" :aria-describedby="formErrors.name ? 'name-error' : null">
+                  <span v-if="formErrors.name" id="name-error" class="field-error">{{ formErrors.name }}</span>
                   <span class="input-cursor" aria-hidden="true"></span>
                 </div>
                 <div class="form-group">
                   <label for="email" class="form-label">Email <span class="sr-only">(required)</span></label>
-                  <input type="email" id="email" name="email" v-model="formData.email" required autocomplete="email" aria-required="true" inputmode="email">
+                  <input type="email" id="email" name="email" v-model="formData.email" required autocomplete="email" aria-required="true" inputmode="email" :aria-invalid="formErrors.email ? 'true' : null" :aria-describedby="formErrors.email ? 'email-error' : null">
+                  <span v-if="formErrors.email" id="email-error" class="field-error">{{ formErrors.email }}</span>
                 </div>
               </div>
               <div class="form-group">
                 <label for="message" class="form-label">Message <span class="sr-only">(required)</span></label>
-                <textarea id="message" name="message" v-model="formData.message" rows="5" required aria-required="true"></textarea>
+                <textarea id="message" name="message" v-model="formData.message" rows="5" required aria-required="true" :aria-invalid="formErrors.message ? 'true' : null" :aria-describedby="formErrors.message ? 'message-error' : null"></textarea>
+                <span v-if="formErrors.message" id="message-error" class="field-error">{{ formErrors.message }}</span>
               </div>
               <button type="submit" class="submit-btn" :class="{ loading: formLoading }" :disabled="formLoading" :aria-busy="formLoading">
                 <span class="btn-text">Send Message <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
                 <span class="spinner" aria-hidden="true"></span>
               </button>
               <transition name="fade">
-                <div v-if="formStatus.message" class="form-status" :class="formStatus.type" role="status" aria-live="polite" aria-atomic="true">
+                <div v-if="formStatus.message" class="form-status" :class="formStatus.type" :role="formStatus.type === 'error' ? 'alert' : 'status'" :aria-live="formStatus.type === 'error' ? 'assertive' : 'polite'" aria-atomic="true">
                   <svg v-if="formStatus.type === 'success'" class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg>
                   <svg v-else class="icon" aria-hidden="true"><use href="#icon-exclamation-circle"></use></svg>
                   <span>{{ formStatus.message }}</span>

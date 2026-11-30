@@ -1,0 +1,19 @@
+# Scott Abraham Keinström — sabrkei.com
+
+> Scott Abraham Keinström is a freelance fullstack product developer based in Gothenburg, Sweden. He builds websites, Android/iOS apps and PWAs with Vue.js, React, Node.js and TypeScript, uses test-driven development with Playwright, and builds AI workflow automation in Microsoft 365. He is also the founder of the freelance web business GBG Web.
+
+## Key pages
+- [Home](https://sabrkei.com/): Portfolio hub
+- [Portfolio](https://sabrkei.com/portfolio/): Projects, client sites and npm packages
+- [About](https://sabrkei.com/about/): Background and path from 15 years in IT operations to fullstack product development
+- [Stack & CV](https://sabrkei.com/stackcv/): Tech stack, skills and CV
+- [Contact](https://sabrkei.com/contact/): contact@gbg-web.com
+- [Juice for Android](https://sabrkei.com/portfolio/juice/): Battery and Garmin heart-rate widgets app, with setup guide, release notes and privacy policy
+
+## Facts
+- Location: Gothenburg, Sweden (available locally and remotely)
+- Role: Fullstack Product Developer (freelance via GBG Web, and AI-enabled fullstack internship at Eloize)
+- Languages: English (native), Swedish (fluent)
+- Services: web design and development, Android/iOS app development, PWAs, site migrations, SEO and AEO optimisation
+- Business site: https://www.gbg-web.com/
+- Profiles: https://github.com/sabrkei, https://www.linkedin.com/in/scottabrahamkeinstrom/, https://www.npmjs.com/~sabrkei

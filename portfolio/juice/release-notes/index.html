@@ -98,29 +98,64 @@
     .card ul { margin: 10px 0 0; padding-left: 1.2rem; }
     .card li { margin-bottom: 0.4rem; }
     .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--bg); margin-left: 8px; vertical-align: middle; }
+    .skip-link { position: absolute; top: -100px; left: 8px; z-index: 9999; background: #0a0a0b; color: #fff; padding: 8px 16px; border-radius: 0 0 6px 6px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 0; outline: 3px solid #c6f04a; }
+    .anim__btn { display: block; margin: 8px auto 0; padding: 6px 14px; min-height: 44px; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
   </style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content">
   <a class="back" style="color: var(--accent)" href="../">&larr; Juice: Garmin watch setup</a>
   <h1>Juice release notes</h1>
   <p class="lead">What changed in each version of Juice. Tap a version to open it. The app shows the latest three; everything earlier is here.</p>
 
   <h2>Latest versions</h2>
-  <details class="card" id="v4-0-0" open>
-    <summary><span>Version 4.0.0<span class="release-date">20 Nov 2026</span><span class="tag">Latest</span></span></summary>
+  <details class="card" id="v4-3-0" open>
+    <summary><span>Version 4.3.0<span class="release-date">30 Nov 2026</span><span class="tag">Latest</span></span></summary>
     <ul>
-        <li>New: Juice now speaks 11 languages. Pick yours on first launch, or change it any time in Settings</li>
-        <li>New first launch: the Juice film, a language choice, then a few quick questions</li>
-        <li>New 3D icon pack for Pro, and widget previews that follow your light or dark theme</li>
-        <li>Garmin: new Watch app and Setup guide cards in Settings</li>
-        <li>Juice Pro and Restore purchases now sit above the release notes; the PRO label and connected pill always stay lime</li>
-        <li>New setup guide, troubleshooting and privacy policy at sabrkei.com/portfolio/juice</li>
+        <li>New: a Choose devices button in widget settings; tap a chosen device to rename it or change its icon</li>
+        <li>Garmin watch app: a split screen with up to 6 batteries at once, chosen by holding the menu button</li>
+        <li>Themes now set only the background; accent colour is its own setting, and the wallpaper star is gone</li>
+        <li>Android won't let the background notification be hidden, so Settings now opens its phone settings instead</li>
+        <li>Fixed: all 11 languages now work on Play installs. New Health Connect guide video</li>
     </ul>
   </details>
 
   <h2 id="previous-versions">Previous versions</h2>
   <p>Older releases, newest first.</p>
+  <details class="card" id="v4-2-0">
+    <summary><span>Version 4.2.0<span class="release-date">27 Nov 2026</span></span></summary>
+    <ul>
+        <li>New: a redesigned start-up with the Juice logo, language flags and a shorter setup</li>
+        <li>Health access is asked for only when you first use a sleep or health widget, with an animated guide</li>
+        <li>Location is now one permission, and Settings has a Revoke access button</li>
+        <li>Left-behind alerts show green when on, and the Recovery widget now has a picker preview</li>
+        <li>Fixed: icon picker not scrolling for headphones. The background notification is now hidden unless you turn it on</li>
+    </ul>
+  </details>
+  <details class="card" id="v4-1-0">
+    <summary><span>Version 4.1.0<span class="release-date">26 Nov 2026</span></span></summary>
+    <ul>
+        <li>New: 8 widget themes (Pro) and lock screen widgets where your phone allows</li>
+        <li>New: Recovery widget with sleep score and HRV (Pro)</li>
+        <li>New: left-behind alerts (Pro), settings backup and restore, and a What\u2019s new popup</li>
+        <li>Garmin: phone battery on a new watch face, and watch app screens for connected devices</li>
+        <li>Fixed: changing the language in Settings now takes effect right away</li>
+    </ul>
+  </details>
+  <details class="card" id="v4-0-0">
+    <summary><span>Version 4.0.0<span class="release-date">20 Nov 2026</span></span></summary>
+    <ul>
+        <li>New: Juice now speaks 11 languages. Pick yours on first launch, or change it any time in Settings</li>
+        <li>New first launch: the Juice film, a language choice, then a few quick questions</li>
+        <li>New 3D icon pack for Pro, and widget previews that follow your light or dark theme</li>
+        <li>Garmin: new Watch app and Setup guide cards in Settings</li>
+        <li>New Juice logo and app icon</li>
+    </ul>
+  </details>
   <details class="card" id="v3-6-0">
     <summary><span>Version 3.6.0<span class="release-date">18 Nov 2026</span></span></summary>
     <ul>

@@ -121,9 +121,15 @@
     .contact a { color: var(--bg); font-weight: 700; }
     .contact h2 { margin-top: 0; }
     @media (max-width: 640px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: 0; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding: 10px 0; } }
+    .skip-link { position: absolute; top: -100px; left: 8px; z-index: 9999; background: #0a0a0b; color: #fff; padding: 8px 16px; border-radius: 0 0 6px 6px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 0; outline: 3px solid #c6f04a; }
+    .anim__btn { display: block; margin: 8px auto 0; padding: 6px 14px; min-height: 44px; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="hero">
   <div class="hero__inner">
     <div class="hero__text">
@@ -141,7 +147,7 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <div class="card" style="margin-top:0">
     <p><strong>New:</strong> Juice now speaks 11 languages, opens with a short film and a quick set-up of what you want to track, and has a new 3D icon pack and clearer Garmin cards. <a href="release-notes/">See the release notes</a>.</p>
   </div>
@@ -224,7 +230,7 @@
     <li><strong>Check your watch is connected.</strong> Open Garmin Connect on your phone and make sure your watch shows as connected.</li>
     <li><strong>Install the watch app.</strong> Open the <a href="https://apps.garmin.com/apps/bd27701b-5439-48e0-8b8d-7846f44ba7ab" target="_blank" rel="noopener noreferrer">Juice page in the Connect IQ Store</a>, or search for <strong>Juice</strong> (developer <strong>sabrkei</strong>) in the Connect IQ Store inside Garmin Connect, and install it on your watch.</li>
     <li><strong>Sync.</strong> Let Garmin Connect sync so the app lands on your watch.</li>
-    <li><strong>Open Juice on the watch once.</strong> It sends its battery to your phone straight away, then every 5 minutes.</li>
+    <li><strong>Open Juice on the watch once.</strong> It sends its battery to your phone straight away, then every 5 minutes. Swipe or tap to move between this watch, a <strong>split screen</strong> with up to six batteries at once, your phone and each connected device. Hold the menu button (long-press on a touch watch) on the split screen to choose which devices it shows.</li>
     <li><strong>Add a widget.</strong> In Juice on your phone, add a widget (or edit one) and choose your Garmin watch from the device list.</li>
     <li><strong>Check it's working.</strong> Open Juice's <em>Settings &rarr; Garmin watches</em>. It should say your watch is sending its battery.</li>
   </ol>
@@ -243,7 +249,7 @@
     <li><strong>Switch on &ldquo;Show heart rate from my watch&rdquo;.</strong> If it says it is waiting, give it up to five minutes and open Juice on the watch again.</li>
   </ol>
   <div class="shots shots--phone">
-    <figure><img src="../../images/juice/guide-heart-enable.gif" alt="Animation: tap the Garmin watch on My devices, scroll to the Heart rate card and switch on Show heart rate from my watch" width="260" height="520" loading="lazy"><figcaption>Turning on heart rate (illustration of the steps)</figcaption></figure>
+    <figure class="anim"><img class="anim__img" src="../../images/juice/guide-heart-enable-still.webp" data-gif="../../images/juice/guide-heart-enable.gif" data-still="../../images/juice/guide-heart-enable-still.webp" alt="Illustration: tap the Garmin watch on My devices, scroll to the Heart rate card and switch on Show heart rate from my watch" width="260" height="520" loading="lazy"><button type="button" class="anim__btn" aria-pressed="false">Play animation</button><figcaption>Turning on heart rate (illustration of the steps)</figcaption></figure>
   </div>
 
   <h2 id="widgets">Widgets: add, set up and change</h2>
@@ -252,7 +258,7 @@
   <ol>
     <li><strong>In Juice:</strong> open the <em>Widgets</em> tab, choose a widget and tap <em>Add to home screen</em>. Android asks where to put it.</li>
     <li><strong>Or from your home screen:</strong> long-press, choose <em>Widgets</em>, find <strong>Juice</strong> and drag one out. The previews follow your phone's light or dark theme.</li>
-    <li><strong>Pick its devices and look.</strong> The settings screen opens when you place it. Tick up to 8 devices, then choose style, light/dark/auto, accent colour, background and opacity, and whether device names show.</li>
+    <li><strong>Pick its devices and look.</strong> The settings screen opens when you place it. Tap <em>Choose devices</em> and tick up to 8; only the devices you chose are listed, and tapping one renames it or changes its icon. Then choose style, light/dark/auto or a ready-made theme (Pro), accent colour, background and opacity, and whether device names show.</li>
     <li><strong>Change it any time:</strong> <em>Widgets</em> tab &rarr; <em>Edit widget</em>, or long-press the widget on your home screen and open its settings.</li>
   </ol>
   <div class="grid">
@@ -265,7 +271,7 @@
   <p>An older heart rate or Body Battery reading stays on the widget but greyed, so it never passes for a live number. Until your watch has sent data, widgets show sample numbers in the Widgets tab and a prompt to open Juice on the watch.</p>
   <p><strong>Suggested bedtime</strong> = wake-up time (from your recent nights, or one you set) minus the sleep you need, minus 15 minutes to fall asleep, plus up to 45 minutes of catch-up after short nights.</p>
   <div class="shots shots--phone">
-    <figure><img src="../../images/juice/guide-heart-widget.gif" alt="Animation: tap Add heart rate widget, then change its accent colour, light or dark look and opacity" width="260" height="520" loading="lazy"><figcaption>Adding and customising a widget (illustration of the steps)</figcaption></figure>
+    <figure class="anim"><img class="anim__img" src="../../images/juice/guide-heart-widget-still.webp" data-gif="../../images/juice/guide-heart-widget.gif" data-still="../../images/juice/guide-heart-widget-still.webp" alt="Illustration: tap Add heart rate widget, then change its accent colour, light or dark look and opacity" width="260" height="520" loading="lazy"><button type="button" class="anim__btn" aria-pressed="false">Play animation</button><figcaption>Adding and customising a widget (illustration of the steps)</figcaption></figure>
   </div>
 
   <h2 id="languages">Languages</h2>
@@ -307,5 +313,16 @@
     <a href="privacy/">Privacy policy</a> &middot; <a href="release-notes/">Release notes</a> &middot; <a href="../../#portfolio">Portfolio</a> &middot; <a href="mailto:contact@gbg-web.com">contact@gbg-web.com</a> &middot; &copy; Scott Abraham Keinstr&ouml;m
   </footer>
 </main>
+<script>
+  document.querySelectorAll('.anim').forEach(function (fig) {
+    var img = fig.querySelector('.anim__img'), btn = fig.querySelector('.anim__btn');
+    btn.addEventListener('click', function () {
+      var playing = btn.getAttribute('aria-pressed') === 'true';
+      img.src = playing ? img.dataset.still : img.dataset.gif;
+      btn.setAttribute('aria-pressed', String(!playing));
+      btn.textContent = playing ? 'Play animation' : 'Pause animation';
+    });
+  });
+</script>
 </body>
 </html>
