@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sabrkei-v13';
+const CACHE_NAME = 'sabrkei-v14';
 
 // Derive base path from SW location so this works in any subfolder
 // e.g. /sabrkei.com/sw.js → BASE = '/sabrkei.com/'
@@ -30,7 +30,15 @@ const PRECACHE_ASSETS = [
   BASE + 'images/icon-sass.webp',
   BASE + 'images/icon-git.webp',
   BASE + 'images/icon-wordpress.webp',
-  BASE + 'images/icon-ts.svg'
+  BASE + 'images/icon-ts.svg',
+  BASE + 'images/icon-express.svg',
+  BASE + 'images/icon-render.svg',
+  BASE + 'images/icon-postgresql.svg',
+  BASE + 'images/icon-sqlite.svg',
+  BASE + 'fonts/outfit-latin.woff2',
+  BASE + 'cv/cv.html',
+  BASE + 'cv/qr-code.png',
+  BASE + 'cv/qr-gbgweb.png?v=3'
 ];
 
 // Install: precache all core assets

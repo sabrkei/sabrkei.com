@@ -70,6 +70,15 @@ createApp({
       }
     };
 
+
+    // Warm the Stack & CV assets while the browser is idle so that section opens instantly
+    const warmStackCv = () => {
+      ['js','vuejs','react','nodejs','html5','css3','wordpress','sass','git'].forEach((n) => { new Image().src = 'images/icon-' + n + '.webp'; });
+      ['ts','express','render','postgresql','sqlite'].forEach((n) => { new Image().src = 'images/icon-' + n + '.svg'; });
+      ['cv/cv.html', 'cv/qr-code.png', 'cv/qr-gbgweb.png?v=3', 'fonts/outfit-latin.woff2'].forEach((u) => { fetch(u).catch(() => {}); });
+    };
+    (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(warmStackCv, { timeout: 4000 });
+
     onMounted(() => {
       window.addEventListener('keydown', onKeydown);
       window.addEventListener('popstate', onPopState);
