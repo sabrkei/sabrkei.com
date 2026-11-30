@@ -226,6 +226,7 @@ select {
   letter-spacing: 3px;
   color: var(--text-dim);
   text-align: center;
+  line-height: 1.7;
   margin-top: -36px;
 }
 
