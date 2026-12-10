@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juice – Privacy policy | Scott Abraham Keinström</title>
-  <meta name="description" content="Privacy policy for the Juice Android app and Juice watch app: no accounts, no analytics, no ads. Explains how Juice uses Bluetooth, health data and physical activity (left-behind alerts) on your phone.">
+  <meta name="description" content="Privacy policy for the Juice Android app and Juice watch app: no accounts, no analytics, no ads. Explains how Juice uses Bluetooth, health data and Bluetooth signal strength (left-behind alerts) on your phone, without using your location.">
   <link rel="canonical" href="https://sabrkei.com/portfolio/juice/privacy/">
   <link rel="icon" type="image/svg+xml" href="../../images/juice/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../images/juice/favicon-32.png">
@@ -158,7 +158,7 @@
 <tr><td><strong>App screen time</strong> (Usage access, optional)</td><td>To show which apps used your battery since you unplugged. Names of apps and time used are read for display only</td><td>Android usage statistics, on your phone</td></tr>
 <tr><td><strong>Garmin watch data</strong> (Juice Pro): watch battery, heart rate, resting heart rate, Body Battery, stress, SpO&#8322;, steps, floors, breathing</td><td>To show your watch and the heart rate, Body Battery and activity widgets</td><td>The Juice watch app, sent to your phone through the Garmin Connect app</td></tr>
 <tr><td><strong>Health Connect data</strong> (Juice Pro, read only): sleep, heart rate, resting heart rate, HRV, SpO&#8322;, breathing rate, steps, distance, active calories, floors climbed, exercise sessions, weight</td><td>To show the sleep and activity widgets and to suggest a bedtime</td><td>Android Health Connect, where Garmin Connect writes it. Juice never writes to Health Connect</td></tr>
-<tr><td><strong>Physical activity</strong>: whether you are walking or moving (Physical activity permission; Juice Pro, only if you turn on left-behind alerts)</td><td>Left-behind alerts tell you when earbuds, a watch or another device you chose drops out of range and you walk on without it. When a chosen device disconnects, Juice checks whether you are on the move, so it can alert you, while a device you simply switched off is not counted as left behind. Juice does not use your location, a map or a home spot for this</td><td>Android activity recognition, on your phone</td></tr>
+<tr><td><strong>Bluetooth signal strength</strong> of the watches and trackers you choose (Juice Pro, only if you turn on left-behind alerts)</td><td>Left-behind alerts tell you when a chosen watch or tracker is left behind: its signal fades as you walk away, it disconnects and does not come back within a minute. Juice compares recent signal readings to tell this apart from a device you simply switched off. Juice does not use your location, a map or a home spot for this</td><td>Android Bluetooth, on your phone</td></tr>
 <tr><td><strong>Your choices</strong>: language, accent colour, widget settings, device names and icons, what you chose to track</td><td>To remember how you set Juice up</td><td>You, stored on your phone</td></tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@
 <h2>3. Where data is stored and for how long</h2>
 <ul>
 <li>Everything is kept in Juice's private storage on your phone. Other apps cannot read it.</li>
-<li>Physical activity: used at the moment a chosen device disconnects to decide whether to alert you. Juice does not keep an activity history.</li>
+<li>Left-behind alerts: signal readings of the devices you chose are kept only in memory for about three minutes, then discarded. They are never written to storage or sent anywhere.</li>
 <li>Battery and connection history is kept on your phone for seven days; older entries are removed automatically.</li>
 <li>Health and Garmin readings are kept only as long as needed to draw the widgets and the short history they show (for example the last seven nights). You can switch heart rate off in Juice at any time.</li>
 <li>Uninstalling Juice, or using <em>Settings &rarr; Apps &rarr; Juice &rarr; Storage &rarr; Clear data</em>, deletes all of it.</li>
@@ -174,7 +174,7 @@
 </ul>
 
 <h2>4. Sharing</h2>
-<p>Juice does not share, sell, rent or transfer your data, including your activity, to anyone, and does not use it for advertising, profiling, credit decisions or any purpose other than showing it to you. Health Connect and Garmin data is never used to train AI models or sent to any third party.</p>
+<p>Juice does not share, sell, rent or transfer your data, to anyone, and does not use it for advertising, profiling, credit decisions or any purpose other than showing it to you. Health Connect and Garmin data is never used to train AI models or sent to any third party.</p>
 
 <h2>5. Health data</h2>
 <p>Juice's use and transfer of information received from Health Connect adheres to the <a href="https://developer.android.com/health-and-fitness/guides/health-connect/develop/policies" target="_blank" rel="noopener noreferrer">Health Connect permissions policy</a> and the Google Play User Data policy, including the Limited Use requirements. Juice is not a medical device. Heart rate, sleep scores, Body Battery and the suggested bedtime are informational estimates and are not medical advice or a diagnosis. Ask a health professional if you have health concerns.</p>
@@ -189,15 +189,17 @@
 <h2>7. Permissions Juice requests</h2>
 <ul>
 <li><strong>Nearby devices (Bluetooth connect and scan)</strong>: read Bluetooth battery and connection. Never used to determine your location.</li>
-<li><strong>Physical activity</strong> (Pro, optional, only for left-behind alerts): to tell whether you walked on when a chosen device disconnected, as described in sections 2 and 3. You can turn it off at any time in Juice, or in <em>Settings &rarr; Apps &rarr; Juice &rarr; Permissions &rarr; Physical activity</em>.</li>
+<li><strong>Notifications</strong> (optional): to send left-behind alerts.</li>
+<li><strong>Wake lock</strong>: lets the phone stay awake briefly while a chosen device's signal is being followed for a left-behind alert.</li>
 <li><strong>Usage access</strong> (optional): screen time by app.</li>
 <li><strong>Health Connect read permissions</strong> and background access (Pro, optional): the data listed in section 2, so widgets can refresh.</li>
 <li><strong>Foreground service (connected device) and receive boot completed</strong>: to keep widgets updating and restart after a reboot.</li>
 <li><strong>Battery optimisation exemption</strong> (optional): keeps widgets updating in the background.</li>
-<li><strong>Internet and network state</strong>: only for Google Play billing.</li>
+<li><strong>Internet and network state</strong>: added by libraries Juice includes. Juice itself makes no network requests; only Google Play checks your Juice Pro purchase.</li>
+<li><strong>Physical activity</strong> (activity recognition): added to the app by a library Juice includes. Juice never asks for it and does not use it.</li>
 </ul>
 <p>Juice does not request access to your location, contacts, camera, microphone, photos, files or messages.</p>
-<p><strong>Older versions (4.5.0 and earlier):</strong> in those versions, left-behind alerts used your location instead of physical activity. When a chosen device disconnected, Juice checked your phone's location once, including in the background, and compared it with a home spot you pinned on an OpenStreetMap map. The position was never saved or sent anywhere; only the home spot was kept on your phone, and it was excluded from backups. Opening that map downloaded tiles from OpenStreetMap, which could see your IP address and the map area viewed (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation privacy policy</a>). Updating to 4.6.0 removes the location permission request and stops using the map; clearing Juice's data or uninstalling deletes any saved home spot.</p>
+<p><strong>Older versions (4.5.0 and earlier):</strong> in those versions, left-behind alerts used your location instead of Bluetooth signal strength, and could also watch headphones and earbuds. When a chosen device disconnected, Juice checked your phone's location once, including in the background, and compared it with a home spot you pinned on an OpenStreetMap map. The position was never saved or sent anywhere; only the home spot was kept on your phone, and it was excluded from backups. Opening that map downloaded tiles from OpenStreetMap, which could see your IP address and the map area viewed (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation privacy policy</a>). Updating to 4.6.0 removes the location permission request and the map; clearing Juice's data or uninstalling deletes any saved home spot.</p>
 
 <h2>8. Your rights and choices</h2>
 <p>Since Juice holds no personal data about you on any server, there is nothing for us to access, correct or delete on your behalf. You are always in control on your device: withdraw any permission in Android settings or Health Connect, clear Juice's data, or uninstall it. If you are in the EEA, UK or another region with data protection rights, you keep all of those rights; contact <a href="mailto:contact@gbg-web.com">contact@gbg-web.com</a> and we will answer any request, including emails you have sent us (see section 10).</p>
